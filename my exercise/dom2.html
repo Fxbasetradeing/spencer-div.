@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Learning</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        
+      }
+
+      .subscribe-button {
+        background-color: red;
+        color: white;
+        margin-bottom: 10px;
+        padding: 8px 13px;
+        border-radius: 20px;
+        border-style: solid;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.5;
+      }
+      
+      .subscribe-button :hover {
+        opacity: 1;
+      }
+      .subscribe {
+        background-color: white;
+        color: black;
+      } 
+      .calculator-button {
+        background-color: green;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="subscribe();" 
+    class="js-subscribe subscribe-button ">Subscribe</button>
+    <p>Calculator for Amazon</p>
+    <input placeholder="cost of item" class="js-cost-input">
+    <button onclick="calculator();" class="calculator-button">Calculator</button>
+    <div class="js-total-cost"></div>
+
+
+    <script>
+      function subscribe() {
+        const buttonElement = document.querySelector('.js-subscribe');
+        if (buttonElement.innerText === 'Subscribe') {
+          buttonElement.innerHTML = 'Subscribed';
+          buttonElement.classList.add('subscribe')
+        } else {buttonElement.innerHTML = 'Subscribe'
+          buttonElement.classList.remove('subscribe')};
+        
+      };
+
+      function calculator() {
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+        if (cost < 200) {cost += 10};
+
+
+        document.querySelector('.js-total-cost')
+        .innerHTML = `$${cost}`
+      };
+
+
+    </script>
+
+  </body>
+</html>

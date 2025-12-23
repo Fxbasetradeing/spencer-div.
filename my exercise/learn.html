@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dom</title>
+    <style>
+      .subscribe-button {
+        background-color: black;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        border-style: solid;
+        border: none;
+        padding: 9px 13px;
+        border-radius: 19px;
+        cursor: pointer;
+      
+      }
+      .calculator {
+        background-color:yellow;
+        color: black;
+        border-style: solid;
+        border: none;
+        font-size: 15px;
+        font-weight: bold;
+        padding: 2px 10px;
+        border-radius: 3px;
+      }
+      .subscribe {
+        background-color: beige;
+        color:black;
+
+      }
+
+      .subscribe-button :hover {
+        background-color: brown;
+      }
+      .body {
+        font-family: Arial;
+      }
+    </style>
+  </head>
+  <body>
+    <p>YouTube Subscribe Button</p>
+    <button onclick="subscribe();" 
+    class="js-subscribe-button subscribe-button">
+      subscribe</button>
+    <p>Amazon Chipping Calculator</p>
+    <input class="js-cost-input" placeholder="cost of order">
+    <button onclick="Calculator();">
+      calculator</button>
+    <p class="total-of-cost"></p>
+
+    <script>
+      function Calculator() {
+        const inputElement = document.querySelector(".js-cost-input")
+        let cost = Number (inputElement.value);
+        console.log(inputElement);
+
+        if (cost < 40) {cost = cost + 10;};
+        console.log(cost);
+
+        document.querySelector('.total-of-cost')
+        .innerText = `$${cost}`;
+        
+
+      }
+
+
+      function subscribe() {
+        const buttonElement = document.querySelector('.js-subscribe-button')
+        if (buttonElement.innerText === "subscribe") {
+          buttonElement.innerHTML = 'subscribed'
+          buttonElement.classList.add('subscribe');
+        } else {buttonElement.innerHTML = 'subscribe'
+          buttonElement.classList.remove('subscribe')
+        };
+
+      }
+
+
+    </script>
+  </body>
+</html>
